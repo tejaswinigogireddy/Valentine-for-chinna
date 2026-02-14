@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Chinna ❤️</title>
+<style>
+body {
+  background: linear-gradient(to bottom right, #ff758c, #ff7eb3);
+  font-family: 'Segoe UI', sans-serif;
+  text-align: center;
+  color: white;
+  overflow: hidden;
+}
+.container {
+  margin-top: 15vh;
+}
+h1 {
+  font-size: 3rem;
+  animation: glow 2s infinite alternate;
+}
+@keyframes glow {
+  from { text-shadow: 0 0 10px #fff; }
+  to { text-shadow: 0 0 30px #ff004f; }
+}
+button {
+  padding: 15px 30px;
+  font-size: 1.3rem;
+  border: none;
+  border-radius: 30px;
+  margin: 15px;
+  cursor: pointer;
+  background: white;
+  color: #ff0055;
+  transition: 0.3s;
+}
+button:hover {
+  transform: scale(1.1);
+}
+#yesMsg {
+  display: none;
+  font-size: 2rem;
+  margin-top: 20px;
+}
+.heart {
+  position: absolute;
+  color: pink;
+  font-size: 25px;
+  animation: float 6s linear infinite;
+}
+@keyframes float {
+  0% { transform: translateY(100vh); opacity: 1; }
+  100% { transform: translateY(-10vh); opacity: 0; }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1>Chinna 💖</h1>
+  <h2>Will you be my Valentine? 🌹</h2>
+
+  <button onclick="yes()">YES 😍</button>
+  <button onclick="no()">NO 🙈</button>
+
+  <div id="yesMsg">
+    Yayyy!! 💕  
+    I love you forever Teju 💖  
+    <br>Happy Valentine’s Day 💘
+  </div>
+</div>
+
+<script>
+function yes() {
+  document.getElementById("yesMsg").style.display = "block";
+}
+
+function no() {
+  alert("Sorry, only YES is allowed 😘");
+}
+
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "💖";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = Math.random() * 20 + 15 + "px";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 6000);
+}
+
+setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
